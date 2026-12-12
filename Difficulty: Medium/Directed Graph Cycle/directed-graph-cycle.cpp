@@ -1,12 +1,12 @@
 class Solution {
   public:
-    bool dfs(vector<vector<int>>& adj, vector<int>& visited, vector<int>& path, int node){
+    bool detect_cycle(vector<vector<int>>& adj, vector<int>& visited, vector<int>& path, int node){
         visited[node] = 1;
         path[node] = 1;
         
         for(int i = 0; i<adj[node].size(); i++){
             if(visited[adj[node][i]] == 0){
-                if(dfs(adj, visited, path, adj[node][i])){
+                if(detect_cycle(adj, visited, path, adj[node][i])){
                     return true;
                 }
             }
@@ -26,7 +26,7 @@ class Solution {
         
         for(int i = 0; i<v; i++){
             if(visited[i] == 0){
-                if(dfs(adj, visited, path, i)){
+                if(detect_cycle(adj, visited, path, i)){
                     return true;
                 }
             }
